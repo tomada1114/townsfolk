@@ -11,8 +11,7 @@ description: >-
 
 # Shipping Issues (Claude Code)
 
-Claude Code only. In Codex, use `codex-shipping-issues`; do not run this workflow. A
-Claude Code cloud session (`CLAUDE_CODE_REMOTE=true`) is unsupported here -- it has no
+A Claude Code cloud session (`CLAUDE_CODE_REMOTE=true`) is unsupported here -- it has no
 Xcode -- and preflight stops there. **Done:** branch reviewed, PR merged, issue CLOSED, no gate
 deleted or weakened.
 

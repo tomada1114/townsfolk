@@ -5,8 +5,7 @@ description: >
   .claude/skills/ by scripts/sync-agents.sh, and checked so a malformed SKILL.md does
   not silently fail to load. Use when adding, editing, or reviewing a SKILL.md, running
   just agents-sync or just agents-check, deciding whether new material belongs in
-  AGENTS.md or a new skill, or investigating why a skill never fires in Claude Code or
-  Codex CLI.
+  AGENTS.md or a new skill, or investigating why a skill never fires in Claude Code.
 ---
 
 # Authoring Skills
@@ -19,12 +18,10 @@ content of any individual skill.
 
 ## The single source of truth
 
-- Author every skill once, under `.agents/skills/<name>/` — the path Codex CLI discovers
-  project skills from. `scripts/sync-agents.sh` mirrors that tree into
-  `.claude/skills/`, the only path Claude Code reads.
+- Author every skill once, under `.agents/skills/<name>/`. `scripts/sync-agents.sh`
+  mirrors that tree into `.claude/skills/`, the only path Claude Code reads.
 - Both copies are real, committed files. A symlink would work from this checkout but not
-  from a fresh clone on every platform, and Codex follows a linked directory into its
-  own subdirectories, registering a nested `SKILL.md` as a second, nameless skill.
+  from a fresh clone on every platform.
 - Loop: edit the `.agents/` copy, run `just agents-sync`, commit both sides. Never
   hand-edit anything under `.claude/skills/` — the next sync overwrites it silently
   (`rsync -a --delete`), and a hand edit there drifts from the source it should mirror.
@@ -52,10 +49,8 @@ content of any individual skill.
 
 Exactly two keys, `name` and `description`, with `description` written as a folded
 block scalar (`description: >`) as every skill here does. Do not add any third key — no
-`paths`, no `globs`, no host-specific extension. Claude Code's own `paths` field would
-gate auto-invocation on a glob, but Codex CLI has no such field: it ignores an unknown
-key and matches only on `description`. The same skill would then auto-fire on different
-terms per host, so a portable skill keeps `description` as its one trigger surface.
+`paths`, no `globs`, no extension. Claude Code's own `paths` field would gate
+auto-invocation on a glob, so a skill keeps `description` as its one trigger surface.
 (`.claude/rules/*.md` do use `paths:` — they are Claude Code-only and are not skills.)
 
 - `name` is byte-identical to the directory name: lowercase letters, digits, and
@@ -71,7 +66,7 @@ terms per host, so a portable skill keeps `description` as its one trigger surfa
 Enforced by: `scripts/checks/skills-frontmatter.sh` (exactly `name` and `description`,
 `name` equal to the directory, a non-empty `description`) and
 `scripts/checks/skills-descriptions.sh` (a printable-ASCII `description` of at most
-1,024 characters, and no unquoted plain value Codex CLI's strict YAML parser would
+1,024 characters, and no unquoted plain value a strict YAML parser would
 reject, such as one containing `: ` or ` #`). The description's wording, and whether
 ASCII text is actually English, are not checked — see "Why this needs its own test"
 below.
@@ -128,8 +123,7 @@ the same commit, and widening a skill's subject means widening its row. Enforced
 ## Where a skill lives
 
 A skill lives in `.agents/skills/` (mirrored to `.claude/skills/`), and the template
-commits no plugin marketplace (#98, #142). Codex CLI cannot read Claude Code plugins;
-`just agents-check`, the frontmatter and description checks, and CI never see a plugin
+commits no plugin marketplace (#98, #142). `just agents-check`, the frontmatter and description checks, and CI never see a plugin
 skill; a plugin update changes behavior without a pull request unless pinned; and a
 public template cannot ask its users to trust a personal marketplace. A shared plugin
 pinned by ref is an option only for a stack-agnostic skill copied across repositories
@@ -190,7 +184,7 @@ and CI's `lint` job through `scripts/checks/run-all.sh`:
   and `description` is non-empty (`ERR_CHECK_SKILL_FRONTMATTER`).
 - `scripts/checks/skills-descriptions.sh` — no `SKILL.md` below a skill's top directory
   (`ERR_CHECK_SKILL_NESTED`); every `description` is printable ASCII and at most 1,024
-  characters, and every unquoted frontmatter value is Codex-YAML-safe
+  characters, and every unquoted frontmatter value is strict-YAML-safe
   (`ERR_CHECK_SKILL_DESCRIPTION`).
 - `scripts/checks/skills-index-complete.sh` — the first table under `AGENTS.md`'s
   `## Skills` heading and the directories under `.agents/skills/` name the same skills,
