@@ -26,6 +26,7 @@ pinned_version() {
 }
 
 stub_linux() {
+    # shellcheck disable=SC2016 # expanded by the stub at run time, not here
     stub_command uname 'case "$1" in -s) echo Linux ;; -m) echo x86_64 ;; esac'
 }
 
@@ -50,6 +51,7 @@ case_no_directory() {
 case_unsupported_platform() {
     local tree
     tree=$(make_tree "$(pinned_version)")
+    # shellcheck disable=SC2016 # expanded by the stub at run time, not here
     stub_command uname 'case "$1" in -s) echo Darwin ;; -m) echo arm64 ;; esac'
     capture "${BASH}" "${tree}/scripts/install-swiftlint-linux.sh" "${tree}/bin"
     assert_exit 1
@@ -85,6 +87,7 @@ case_checksum_mismatch_installs_nothing() {
     tree=$(make_tree "$(pinned_version)")
     stub_linux
     # curl -fsSLo FILE URL: write a file that cannot match the pinned hash.
+    # shellcheck disable=SC2016 # expanded by the stub at run time, not here
     stub_command curl 'echo not-a-zip > "$2"'
     capture "${BASH}" "${tree}/scripts/install-swiftlint-linux.sh" "${tree}/bin"
     assert_exit 1
