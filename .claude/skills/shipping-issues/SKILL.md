@@ -91,7 +91,7 @@ Read the block; do not re-derive it ([plan-output.md](references/plan-output.md)
 
 Three or fewer: read them against [priority-rubric.md](references/priority-rubric.md)
 and run `apply_priority_labels.py --backfill --set N=P0 --quiet`. More, or a close top
-two: one `architect` with [agent-priority-research.md](references/agent-priority-research.md).
+two: one `executor` with [agent-priority-research.md](references/agent-priority-research.md).
 Re-plan (`--refresh --record`) and proceed without asking. Exit 4 (label not defined)
 needs `just labels`, outside this skill's sign-off: stop and ask.
 

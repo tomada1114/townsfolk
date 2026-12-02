@@ -107,7 +107,7 @@ pins its own effort, which a per-spawn `model` cannot carry.
 
 | Brief                      | Tier                                                                                                                                                                                          |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Priority research (step 2) | `architect`: ranking needs judgment, and a wrong label costs every later run                                                                                                                  |
+| Priority research (step 2) | `executor`: ranking follows the written rubric over a backlog-wide digest, and a wide read runs on executor                                                                                   |
 | Implementation (step 3)    | `executor`; `architect` when [foundational](#the-foundation-exception-architect-for-what-the-backlog-builds-on)         |
 | Review fix (step 5)        | `executor`                                                                       |
 | CI repair (step 6)         | `executor` for attempts 1-2; `architect` from attempt 3                                                                                                                                       |
@@ -115,7 +115,7 @@ pins its own effort, which a per-spawn `model` cannot carry.
 
 Implementation and review fixes are fully specified work with a clear pass/fail -- the
 `executor` shape -- with a step up below. Priority research is
-`architect`: ranking needs judgment, verifying unblock edges and overriding the heuristic. CI repair
+`executor`: ranking follows the written rubric over a backlog-wide digest, and a wide read runs on executor. CI repair
 escalates once the same failure survives two attempts in a row: persistent failure is a
 sign the spec (or the fix) needs more judgment, not more mechanical retries. Design
 decisions are `architect` because their spec is genuinely unresolved -- deciding an
