@@ -88,6 +88,9 @@ uitest:
 smoke:
     scripts/smoke_launch.sh
 
+install-swiftlint-linux:
+    scripts/install-swiftlint-linux.sh
+
 check: verify-hooks fmt lint build
     echo check
 EOF
@@ -179,6 +182,8 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Upload
         uses: "github/codeql-action/upload-sarif@${SHA}" # v4.36.3
+      - name: Install swiftlint
+        run: just install-swiftlint-linux
       - name: Lint
         run: scripts/lint.sh
   app:

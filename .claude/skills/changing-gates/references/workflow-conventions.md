@@ -58,3 +58,24 @@ install step's `sha256sum --check` fails until someone finishes it:
    passes before merging.
 
 Never make the step pass by dropping or loosening the checksum check.
+
+## The swiftlint pin on Linux
+
+ci.yml's `lint` job does not install swiftlint through mise. mise's `swiftlint` is the
+release's `swiftlint` binary, dynamically linked against the runner image's
+`libxml2.so.2` and `libcurl.so.4`; `ubuntu-latest` moving to 26.04 dropped libxml2 and
+failed the job. The job instead runs `just install-swiftlint-linux`
+(`scripts/install-swiftlint-linux.sh`), which downloads `swiftlint_linux_amd64.zip` from
+the release, checks it against `SWIFTLINT_LINUX_AMD64_SHA256`, and puts the zip's fully
+static `swiftlint-static` on PATH as `swiftlint`, so no runner image change can break
+it. Same version, same `.swiftlint.yml`. macOS (`just lint`, the hook) still uses mise's
+binary. The recipe is in `just-check-matches-ci.sh`'s `CI_ONLY`: a tool install, not a
+gate.
+
+The script's `SWIFTLINT_VERSION` must equal `mise.toml`'s pin; it fails
+(`ERR_SWIFTLINT_VERSION_MISMATCH`) otherwise. Renovate bumps only `mise.toml`, so a
+SwiftLint bump PR stays red (fail-closed) until someone finishes it: set
+`SWIFTLINT_VERSION`, set `SWIFTLINT_LINUX_AMD64_SHA256` to the release's
+`swiftlint_linux_amd64.zip` digest (`gh release view <version> -R realm/SwiftLint
+--json assets`), verify with `echo "<sha>  swiftlint_linux_amd64.zip" | shasum -a 256 -c`,
+and confirm the PR's lint job passes. Never drop or loosen the checksum check.
