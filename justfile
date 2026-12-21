@@ -34,6 +34,10 @@ fix:
 lint:
     mise exec -- scripts/lint.sh
 
+# Install SwiftLint's static Linux build (CI's lint job only; macOS gets it from mise)
+install-swiftlint-linux:
+    scripts/install-swiftlint-linux.sh
+
 # Verify the git hooks are installed and executable (skips under CI or ALLOW_MISSING_GIT_HOOKS)
 verify-hooks:
     scripts/verify-hooks.sh

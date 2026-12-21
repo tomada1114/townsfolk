@@ -66,7 +66,9 @@ LOCAL_ONLY="verify-hooks fmt"
 #           first local run, and needs a GUI session.
 #   smoke   builds Release and launches it; slow, and `just build` already covers a
 #           compile break locally.
-CI_ONLY="uitest smoke"
+#   install-swiftlint-linux  puts SwiftLint's static Linux build on PATH for the ubuntu
+#           lint job; it is a tool install, not a gate, and macOS gets swiftlint from mise.
+CI_ONLY="uitest smoke install-swiftlint-linux"
 # CI_ONLY_JOBS — whole jobs outside the comparison:
 #   bootstrap-smoke  renames a throwaway clone of the template and builds it; it is a
 #                    test of scripts/bootstrap.sh, not a gate on this tree, and

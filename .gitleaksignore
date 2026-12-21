@@ -2,3 +2,4 @@
 # real secrets. Scoped to one commit each, so a new leak on the same line still fails.
 # The deliberately fake AWS example key the staged-guard tests feed to scripts/guard/.
 ed3bb5e655abafa68d080c8baa113466d5f8bf5b:scripts/tests/guard-credentials_test.sh:generic-api-key:23
+63dacc8a41cea50272c4adc5030ab9c85a08c1ae:scripts/tests/guard-credentials_test.sh:generic-api-key:23

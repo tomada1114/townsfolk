@@ -36,7 +36,19 @@ jobs:
         with:
           # XcodeGen/xcbeautify are macOS-only; install just the Linux-capable linters here.
           # just: scripts/checks/just-recipes-exist.sh (and its tests) call it.
-          install_args: swiftlint swiftformat actionlint shellcheck typos just
+          # swiftlint is not here: see the next step.
+          install_args: swiftformat actionlint shellcheck typos just
+
+      - name: Install swiftlint (static build, checksum-verified)
+        # mise's swiftlint is the release's dynamically linked Linux binary, which needs
+        # the runner image's libxml2.so.2 and libcurl.so.4; ubuntu-latest moving to 26.04
+        # dropped libxml2.so.2 and broke the lint job. The same release ships
+        # `swiftlint-static` in the zip: no shared-library dependency, so a runner image
+        # change cannot break it. Same swiftlint, same .swiftlint.yml.
+        # Version and checksum pins live in scripts/install-swiftlint-linux.sh, which
+        # fails if mise.toml's swiftlint pin moves without them (the pin bump PR stays
+        # red until both are updated).
+        run: just install-swiftlint-linux
 
       - name: Lint (swiftformat, swiftlint, shellcheck, actionlint, typos)
         # The same script `just lint` and the pre-commit hook call. No `mise exec`:

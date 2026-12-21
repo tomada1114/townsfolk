@@ -104,7 +104,11 @@ a 7-day cooldown, and `.claude/rules/project.md`'s Toolchain Pinning is the one
 statement of that policy, including why `.xcode-version` is the exception that is
 hand-bumped. A SwiftLint or SwiftFormat bump PR is a gate change in its own right: new
 rules or formatting may fire, and the fix is to the code or a reasoned `disabled_rules`
-entry on that PR, never to skip the bump silently. The Xcode pin lives in
+entry on that PR, never to skip the bump silently. CI's Linux lint job installs swiftlint
+from a checksummed static build instead of mise, so a SwiftLint bump PR also edits
+`SWIFTLINT_VERSION` and `SWIFTLINT_LINUX_AMD64_SHA256` in
+`scripts/install-swiftlint-linux.sh` (references/workflow-conventions.md, "The swiftlint
+pin on Linux"). The Xcode pin lives in
 `.xcode-version`, not here.
 
 ## `scripts/coverage.sh`
