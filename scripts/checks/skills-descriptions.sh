@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Every skill's frontmatter must load in both hosts, not merely have the right keys
+# Every skill's frontmatter must load, not merely have the right keys
 # (skills-frontmatter.sh): a description that is too long, one that is not plain
-# ASCII, a value Codex CLI's strict YAML parser rejects, or a second SKILL.md below a
+# ASCII, a value a strict YAML parser rejects, or a second SKILL.md below a
 # skill's top directory each makes a skill silently fail to load or load twice.
 #
 #   scripts/checks/skills-descriptions.sh [--root DIR]
@@ -12,7 +12,7 @@
 #     other than <dir>/SKILL.md itself (e.g. <dir>/references/SKILL.md);
 #   - in each <dir>/SKILL.md frontmatter (the lines between the opening `---` and the
 #     next `---`), every top-level `key: value` whose value is a plain (unquoted)
-#     scalar is Codex-YAML-safe. A value is exempt when it is empty, a block scalar
+#     scalar is strict-YAML-safe. A value is exempt when it is empty, a block scalar
 #     header (`>` or `|`, optionally followed by chomping/indent indicators), or
 #     starts with `"` or `'` (a quoted scalar). A plain value fails when:
 #       * it contains `: ` or ends with `:` (read as a nested mapping);
@@ -25,7 +25,7 @@
 #     em-dash, curly quote, or other non-English character;
 #   - `description` is at most 1024 characters (the Agent Skills format's maximum),
 #     measured on its text with each line trimmed and lines joined by one space —
-#     the folded value both hosts see, to within a trailing newline.
+#     the folded value a loader sees, to within a trailing newline.
 # The check is line-based, not a full YAML parser; the frontmatter's shape (keys,
 # name, non-empty description) is skills-frontmatter.sh's job.
 #
@@ -108,7 +108,7 @@ $(description_problems "${skill_file}")
 EOF
 done
 
-check_report ERR_CHECK_SKILL_DESCRIPTION "a SKILL.md frontmatter would not load in both hosts" \
-    "Codex-YAML-safe values and a printable-ASCII description of at most ${MAX_DESCRIPTION} characters" \
+check_report ERR_CHECK_SKILL_DESCRIPTION "a SKILL.md frontmatter would not load reliably" \
+    "strict-YAML-safe values and a printable-ASCII description of at most ${MAX_DESCRIPTION} characters" \
     "fix the frontmatter in .agents/skills/ (see the authoring-skills skill), then run \`just agents-sync\`"
-check_finish "skills-descriptions: no nested SKILL.md; every description is ASCII, within ${MAX_DESCRIPTION} characters, and Codex-YAML-safe."
+check_finish "skills-descriptions: no nested SKILL.md; every description is ASCII, within ${MAX_DESCRIPTION} characters, and strict-YAML-safe."
